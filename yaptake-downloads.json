@@ -1388,6 +1388,39 @@
           "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.6-400-1f35d4e6ddaee042cbcbe61a506462ebad5eef4e6d63f4e42668842ded5317c1/Yaptake-0.1.6.zip"
         }
       ]
+    },
+    {
+      "version": "0.1.7",
+      "build": "403",
+      "sha256": "6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4",
+      "tag": "yaptake-0.1.7-403-6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4",
+      "releaseID": 461726811,
+      "files": [
+        {
+          "path": "downloads/6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.manifest.json",
+          "sha256": "f1d478f9a8f5ef110f34f0efba6caf12cf55071cec8159a161e04d8e96197387",
+          "length": 17714,
+          "sha1": "c4d552b03f726b613264e5d631b89482bd3c460e",
+          "assetID": 805363299,
+          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.7-403-6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.manifest.json"
+        },
+        {
+          "path": "downloads/6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.sha256",
+          "sha256": "00a2660a15eee2d4d083ed5a2676e96fdbf3f8a6cc0d81501f14dab595575105",
+          "length": 84,
+          "sha1": "2675da3df12a9797c10c1b2569fdc13819ca225b",
+          "assetID": 805363323,
+          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.7-403-6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.sha256"
+        },
+        {
+          "path": "downloads/6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.zip",
+          "sha256": "6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4",
+          "length": 34445926,
+          "sha1": "9fb357899e00764faac5df9454366bcad912f1ea",
+          "assetID": 805363354,
+          "url": "https://github.com/hraness/homebrew-tap/releases/download/yaptake-0.1.7-403-6e3f89c129b4b67e73151dcccd8f58792b9880a9fce63f016f6d3109ea2f43b4/Yaptake-0.1.7.zip"
+        }
+      ]
     }
   ]
 }
