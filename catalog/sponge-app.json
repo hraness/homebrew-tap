@@ -1,8 +1,8 @@
 {
-  "version": "1.10.0",
-  "build": "548",
-  "length": 6975738,
-  "sha256": "7bda41b4a0d91febf1fd0e2364b79cfc06d615dfc3caa39e2f2d04d8105c2694",
+  "version": "2.0.0",
+  "build": "565",
+  "length": 10584626,
+  "sha256": "4b60d87f55611fa1af49e52c53ff4692c12b86c0980128b3b54854ee6fc8715b",
   "minimumSystemVersion": "15.0",
-  "signature": "Mu7o8wYlfSa1hkEDP9np+TvOMXNCAzzRwps9Hm1aqEF1TTEJ/bU+tvNRBwTgl/VvG85zF+K8czi3D29Tts6BDQ=="
+  "signature": "tu96YHNrd5iqgrnd4sW3gfttyiLiWpreHj5/QzEhHEU6LbEon8tICpgYihfOyGV1LZ8xl2/xy7LaBGwWy/mADQ=="
 }
