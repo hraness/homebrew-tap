@@ -5,25 +5,25 @@
 class OhRouter < Formula
   desc "Session router, terminal safety guard and board worker for coding agents"
   homepage "https://ohputer.com/router"
-  url "https://ohputer.com/router/downloads/044c096259b61026f313f4630346fc8b1b6a9dd69f470507f52b9e02a3618d99/oh-router-v0.1.19-aarch64-apple-darwin.tar.gz"
-  sha256 "044c096259b61026f313f4630346fc8b1b6a9dd69f470507f52b9e02a3618d99"
+  url "https://ohputer.com/router/downloads/3050a0b73df598b3cfd2d7b8014a20fcde14fe9272549ab086c00161f926aec6/oh-router-v0.1.25-aarch64-apple-darwin.tar.gz"
+  sha256 "3050a0b73df598b3cfd2d7b8014a20fcde14fe9272549ab086c00161f926aec6"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_intel do
-      url "https://ohputer.com/router/downloads/9b9bbf314b57bd81a4979bf054cf265aaa9fed4ad52a02823d489e07614001df/oh-router-v0.1.19-x86_64-apple-darwin.tar.gz"
-      sha256 "9b9bbf314b57bd81a4979bf054cf265aaa9fed4ad52a02823d489e07614001df"
+      url "https://ohputer.com/router/downloads/60815526f4c60041bba14050b8a36f1926472e1beb89dd27739da8e3bb059d41/oh-router-v0.1.25-x86_64-apple-darwin.tar.gz"
+      sha256 "60815526f4c60041bba14050b8a36f1926472e1beb89dd27739da8e3bb059d41"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://ohputer.com/router/downloads/bbe1d6afa8f32a0c296b5f0f5b8836d994812ff1f7c7db2da0690be10fc39094/oh-router-v0.1.19-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "bbe1d6afa8f32a0c296b5f0f5b8836d994812ff1f7c7db2da0690be10fc39094"
+      url "https://ohputer.com/router/downloads/49245d020eec9ef4ab269a3850bf34ad17a024680a8f93e193dc1f82c72f8298/oh-router-v0.1.25-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "49245d020eec9ef4ab269a3850bf34ad17a024680a8f93e193dc1f82c72f8298"
     end
     on_arm do
-      url "https://ohputer.com/router/downloads/458f3a2d354168c157741934bd7a9e771def0c930e88dc6823c16c7ba332d17e/oh-router-v0.1.19-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "458f3a2d354168c157741934bd7a9e771def0c930e88dc6823c16c7ba332d17e"
+      url "https://ohputer.com/router/downloads/8b1f35cd10ac22327f0d0891df6eca43e8b8f6846ef735edc2101c5ea24e83bb/oh-router-v0.1.25-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "8b1f35cd10ac22327f0d0891df6eca43e8b8f6846ef735edc2101c5ea24e83bb"
     end
   end
 
