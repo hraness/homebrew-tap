@@ -1,8 +1,8 @@
 cask "sponge-app" do
-  version "2.0.0"
-  sha256 "4b60d87f55611fa1af49e52c53ff4692c12b86c0980128b3b54854ee6fc8715b"
+  version "2.2.0"
+  sha256 "f390a8f6dcff13d49b741c79438d1ac15e3538554462204a3407547dea4df1c0"
 
-  url "https://sponge.computer/downloads/4b60d87f55611fa1af49e52c53ff4692c12b86c0980128b3b54854ee6fc8715b/Sponge-#{version}.zip"
+  url "https://sponge.computer/downloads/f390a8f6dcff13d49b741c79438d1ac15e3538554462204a3407547dea4df1c0/Sponge-#{version}.zip"
   name "Sponge"
   desc "Reading library with share-menu, menu bar and shortcut saving"
   homepage "https://sponge.computer/mac"
