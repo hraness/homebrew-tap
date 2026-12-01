@@ -12,7 +12,7 @@ copy and let Homebrew manage it, for example
 
 ## OH
 
-Install [OH](https://oh.computer), a Mac app for supervising Claude Code and
+Install [OH](https://ohputer.com), a Mac app for supervising Claude Code and
 Codex sessions across providers, models and machines, sharing one Vercel Board,
 and pairing remote machines over Cloudflare Tunnel. The app includes the
 `oh-router` command.
@@ -28,9 +28,9 @@ open -a Oh
 
 The cask links the `oh-router` command inside the app, so you can skip
 **Help → Use with Coding Agents… → Install `oh-router` Command**. Follow
-[Use with coding agents](https://oh.computer/docs/agents) to supervise sessions
-and connect a coding agent, or [Multi-machine Cloudflare Tunnels](https://oh.computer/docs/devices)
-to pair a remote workstation. The [CLI reference](https://oh.computer/docs/cli)
+[Use with coding agents](https://ohputer.com/docs/agents) to supervise sessions
+and connect a coding agent, or [Multi-machine Cloudflare Tunnels](https://ohputer.com/docs/devices)
+to pair a remote workstation. The [CLI reference](https://ohputer.com/docs/cli)
 covers every subcommand.
 
 OH can update itself. To request an update through Homebrew:

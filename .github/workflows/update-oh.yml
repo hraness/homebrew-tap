@@ -63,7 +63,7 @@ jobs:
           title: Update OH and OH Router to the active releases
           body: |
             <!-- oh-release-refresh:v1 -->
-            Refresh the generated OH cask from oh.computer's matching release and appcast, and the oh-router formula from ohrouter.com's release manifest. Both generators refuse rollback and refuse a changed archive for an admitted version. Required checks validate the generators, the exact archives and normal install/uninstall behavior before protected auto-merge.
+            Refresh the generated OH cask from ohputer.com's matching release and appcast, and the oh-router formula from ohputer.com/router's release manifest. Both generators refuse rollback and refuse a changed archive for an admitted version. Required checks validate the generators, the exact archives and normal install/uninstall behavior before protected auto-merge.
       - name: Use protected auto-merge for the exact generated head
         if: steps.pr.outputs.pull-request-number
         env:
