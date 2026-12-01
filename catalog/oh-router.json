@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
   "product": "oh-router",
-  "version": "0.1.29",
+  "version": "0.1.30",
   "targets": {
     "aarch64-apple-darwin": {
-      "sha256": "cc4e9fdd47b550b4f927d28f83c5b0d2325d36d89298637080a0e0abe95a0c32",
-      "url": "https://ohputer.com/router/downloads/cc4e9fdd47b550b4f927d28f83c5b0d2325d36d89298637080a0e0abe95a0c32/oh-router-v0.1.29-aarch64-apple-darwin.tar.gz"
+      "sha256": "6062855afa264563c8173b1913e12b3666462a2d14c8e0f67012ea598664eec7",
+      "url": "https://ohputer.com/router/downloads/6062855afa264563c8173b1913e12b3666462a2d14c8e0f67012ea598664eec7/oh-router-v0.1.30-aarch64-apple-darwin.tar.gz"
     },
     "x86_64-apple-darwin": {
-      "sha256": "489ceb8513fd6ad1324e377656d319ed7fd1547b6848b08da36c0751ee4b2109",
-      "url": "https://ohputer.com/router/downloads/489ceb8513fd6ad1324e377656d319ed7fd1547b6848b08da36c0751ee4b2109/oh-router-v0.1.29-x86_64-apple-darwin.tar.gz"
+      "sha256": "9cbe3e148fa90b24510dbbd0d0068dbe60038eb6457388d27824a34c878bc54d",
+      "url": "https://ohputer.com/router/downloads/9cbe3e148fa90b24510dbbd0d0068dbe60038eb6457388d27824a34c878bc54d/oh-router-v0.1.30-x86_64-apple-darwin.tar.gz"
     },
     "x86_64-unknown-linux-gnu": {
-      "sha256": "fee69585e08afd226edcdb3dce1a8efc8ba4b7f8e9bd78dcc9250d789713d339",
-      "url": "https://ohputer.com/router/downloads/fee69585e08afd226edcdb3dce1a8efc8ba4b7f8e9bd78dcc9250d789713d339/oh-router-v0.1.29-x86_64-unknown-linux-gnu.tar.gz"
+      "sha256": "ac8a9bba05dec7a2d18904e382b684d9f5d3fd5183a19b21a924f6d9d9eb9d73",
+      "url": "https://ohputer.com/router/downloads/ac8a9bba05dec7a2d18904e382b684d9f5d3fd5183a19b21a924f6d9d9eb9d73/oh-router-v0.1.30-x86_64-unknown-linux-gnu.tar.gz"
     },
     "aarch64-unknown-linux-musl": {
-      "sha256": "dff54d8eacc8bda331c90950de7a718ecbc6f1c13eef9ea4c68dc6c410053fe9",
-      "url": "https://ohputer.com/router/downloads/dff54d8eacc8bda331c90950de7a718ecbc6f1c13eef9ea4c68dc6c410053fe9/oh-router-v0.1.29-aarch64-unknown-linux-musl.tar.gz"
+      "sha256": "9368716e7398702ab40b7949853482909215892b08a99ecae48216d296ba022b",
+      "url": "https://ohputer.com/router/downloads/9368716e7398702ab40b7949853482909215892b08a99ecae48216d296ba022b/oh-router-v0.1.30-aarch64-unknown-linux-musl.tar.gz"
     }
   }
 }
