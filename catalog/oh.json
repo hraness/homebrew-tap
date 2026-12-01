@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "product": "oh",
-  "version": "0.2.80",
-  "build": "92",
-  "url": "https://oh.computer/downloads/e1508ce95e94503291c34574e0fe0a1408ed6ac2355043cd102e707a330325db/OH-0.2.80.zip",
-  "sha256": "e1508ce95e94503291c34574e0fe0a1408ed6ac2355043cd102e707a330325db",
-  "length": 26822011,
+  "version": "0.2.84",
+  "build": "96",
+  "url": "https://oh.computer/downloads/0f557eb5ec6c3cc75d52af3aea051d1b911ceaa37e2a892c6896ccf2efda3f53/OH-0.2.84.zip",
+  "sha256": "0f557eb5ec6c3cc75d52af3aea051d1b911ceaa37e2a892c6896ccf2efda3f53",
+  "length": 27101549,
   "architecture": "arm64",
   "minimumMacOS": "15.0",
-  "edSignature": "JuMttdfVt3PoFa6tYCqBiQYRxXSR2w66AQTPimxNzyLPXMpQEDlZDIpuZb4Z5dgRwjFAM2tzJ18ne87vr3pYCQ=="
+  "edSignature": "G+VAhhgm+dLb47y5yzDx4ceYl9WhgGtVXg30QDeA/03+onBdV2WMnn5fdpNfRO5hRfXvSUWVbCDiKekq1v6hAQ=="
 }
