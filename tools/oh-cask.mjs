@@ -3,7 +3,11 @@ import { lstat, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const ORIGIN = "https://oh.computer";
+// OH's site moved to ohputer.com. oh.computer still serves the same release paths, and records
+// written before the move name it, so archive addresses on either origin are accepted.
+const ORIGIN = "https://ohputer.com";
+const ORIGINS = [ORIGIN, "https://oh.computer"];
+const archiveUrls = (record) => ORIGINS.map((origin) => `${origin}/downloads/${record.sha256}/OH-${record.version}.zip`);
 const PUBLIC_KEY = "xrrlJsum9NWGhpgDXWrE0ghRQXUyq5yQXMpHfzBj17Q=";
 const need = (value, message) => { if (!value) throw new Error(message); };
 const digest = (value) => createHash("sha256").update(value).digest("hex");
@@ -21,7 +25,7 @@ export function releaseRecord(manifest, appcast) {
   const r = manifest?.release;
   need(manifest?.schemaVersion === 1 && r && typeof r === "object", "No active public release");
   versionParts(r.version);
-  need(typeof r.sha256 === "string" && /^[a-f0-9]{64}$/.test(r.sha256) && r.url === `${ORIGIN}/downloads/${r.sha256}/OH-${r.version}.zip`, "Archive URL or checksum is not canonical");
+  need(typeof r.sha256 === "string" && /^[a-f0-9]{64}$/.test(r.sha256) && archiveUrls(r).includes(r.url), "Archive URL or checksum is not canonical");
   need(r.architecture === "arm64" && r.minimumMacOS === "15.0" && ["preview", "stable"].includes(r.channel), "Unsupported app platform or channel");
   need(r.notarization?.status === "Accepted" && r.notarization.stapleValidated === true && r.notarization.gatekeeperAccepted === true, "App release has not passed its native admission");
   need(typeof appcast === "string" && Buffer.byteLength(appcast) <= 131072 && !/<!DOCTYPE|<!ENTITY/i.test(appcast), "Unsupported appcast");
@@ -39,7 +43,7 @@ export function validateRecord(record) {
   const keys = ["schemaVersion", "product", "version", "build", "url", "sha256", "length", "architecture", "minimumMacOS", "edSignature"];
   need(record && Object.keys(record).length === keys.length && keys.every((key) => Object.hasOwn(record, key)) && record.schemaVersion === 1 && record.product === "oh", "Invalid cask source record");
   versionParts(record.version);
-  need(typeof record.build === "string" && typeof record.sha256 === "string" && typeof record.edSignature === "string" && /^[1-9]\d{0,8}$/.test(record.build) && /^[a-f0-9]{64}$/.test(record.sha256) && record.url === `${ORIGIN}/downloads/${record.sha256}/OH-${record.version}.zip` && record.architecture === "arm64" && record.minimumMacOS === "15.0" && Number.isSafeInteger(record.length) && record.length > 0 && record.length <= 268435456 && /^[A-Za-z0-9+/]{86}==$/.test(record.edSignature), "Invalid cask runtime identity");
+  need(typeof record.build === "string" && typeof record.sha256 === "string" && typeof record.edSignature === "string" && /^[1-9]\d{0,8}$/.test(record.build) && /^[a-f0-9]{64}$/.test(record.sha256) && archiveUrls(record).includes(record.url) && record.architecture === "arm64" && record.minimumMacOS === "15.0" && Number.isSafeInteger(record.length) && record.length > 0 && record.length <= 268435456 && /^[A-Za-z0-9+/]{86}==$/.test(record.edSignature), "Invalid cask runtime identity");
   return record;
 }
 
@@ -64,10 +68,10 @@ cask "oh" do
   url "${url}"
   name "OH"
   desc "Supervise Claude Code and Codex sessions across models and machines"
-  homepage "https://oh.computer/"
+  homepage "https://ohputer.com/"
 
   livecheck do
-    url "https://oh.computer/appcast.xml"
+    url "https://ohputer.com/appcast.xml"
     strategy :xml do |xml|
       xml.get_elements("rss/channel/item").each_with_object([]) do |item, versions|
         short_version = item.elements["sparkle:shortVersionString"]&.text&.strip

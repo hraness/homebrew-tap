@@ -6,10 +6,10 @@ cask "oh" do
   url "https://oh.computer/downloads/45c80e463d54b0240c32997641d87a47af3b6955d666e7ba8610a9deef9bcf9c/OH-#{version.csv.first}.zip"
   name "OH"
   desc "Supervise Claude Code and Codex sessions across models and machines"
-  homepage "https://oh.computer/"
+  homepage "https://ohputer.com/"
 
   livecheck do
-    url "https://oh.computer/appcast.xml"
+    url "https://ohputer.com/appcast.xml"
     strategy :xml do |xml|
       xml.get_elements("rss/channel/item").each_with_object([]) do |item, versions|
         short_version = item.elements["sparkle:shortVersionString"]&.text&.strip

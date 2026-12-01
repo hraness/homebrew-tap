@@ -55,6 +55,40 @@ test("oh-cask validates release.json and appcast.xml and renders Casks/oh.rb", (
   assert.throws(() => admitUpdate(record, { ...record, build: "1" }), /rollback/i);
 });
 
+test("oh-cask reads ohputer.com, accepts archives on either OH origin and refuses other hosts", () => {
+  const release = (url) => ({
+    schemaVersion: 1,
+    release: {
+      version: "0.2.0", build: "7", channel: "stable", architecture: "arm64", minimumMacOS: "15.0", sha256: SAMPLE_SHA, url,
+      notarization: { status: "Accepted", stapleValidated: true, gatekeeperAccepted: true },
+      sparkle: { length: 10485760, edSignature: SAMPLE_SIG },
+    },
+  });
+  const feed = (url) => `<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"><channel><item>
+<sparkle:version>7</sparkle:version><sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
+<sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion><sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+<enclosure url="${url}" length="10485760" type="application/octet-stream" sparkle:edSignature="${SAMPLE_SIG}"/>
+</item></channel></rss>`;
+  for (const origin of ["https://ohputer.com", "https://oh.computer"]) {
+    const url = `${origin}/downloads/${SAMPLE_SHA}/OH-0.2.0.zip`;
+    const record = releaseRecord(release(url), feed(url));
+    assert.equal(record.url, url);
+    const cask = renderCask(record);
+    // The archive keeps the address its release named; the site and update check use ohputer.com.
+    assert.ok(cask.includes(`  url "${origin}/downloads/${SAMPLE_SHA}/OH-#{version.csv.first}.zip"\n`));
+    assert.ok(cask.includes('  homepage "https://ohputer.com/"\n'));
+    assert.ok(cask.includes('    url "https://ohputer.com/appcast.xml"\n'));
+  }
+  for (const origin of ["https://www.ohputer.com", "http://ohputer.com", "https://ohputer.com.example", "https://example.com"]) {
+    const url = `${origin}/downloads/${SAMPLE_SHA}/OH-0.2.0.zip`;
+    assert.throws(() => releaseRecord(release(url), feed(url)), /not canonical/);
+  }
+  const legacy = `https://oh.computer/downloads/${SAMPLE_SHA}/OH-0.2.0.zip`;
+  const current = `https://ohputer.com/downloads/${SAMPLE_SHA}/OH-0.2.0.zip`;
+  // The release and its appcast must still name the same archive address.
+  assert.throws(() => releaseRecord(release(current), feed(legacy)), /mismatch/);
+});
+
 test("oh-router-formula validates multi-platform release manifest and renders Formula/oh-router.rb", () => {
   const s1 = "1".repeat(64);
   const s2 = "2".repeat(64);

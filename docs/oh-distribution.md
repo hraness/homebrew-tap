@@ -6,8 +6,8 @@ here does not select a new version for the app or its updater.
 
 ## The OH cask
 
-`tools/oh-cask.mjs` reads `https://oh.computer/release.json` and
-`https://oh.computer/appcast.xml`. They must agree on the archive URL, checksum,
+`tools/oh-cask.mjs` reads `https://ohputer.com/release.json` and
+`https://ohputer.com/appcast.xml`. They must agree on the archive URL, checksum,
 length, Sparkle signature, platform, app version and build. The release must
 also record Apple's `Accepted` notarization, a validated staple and a
 Gatekeeper pass. The generator refuses version or build rollback and refuses a
