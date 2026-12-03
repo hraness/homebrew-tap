@@ -144,11 +144,9 @@ To verify the currently pinned archive locally, use
 
 ## Textmock for Mac
 
-[Textmock](https://textmock.com/mac) makes iMessage-style conversations. Write
-both sides, or let a fictional character reply with AI that runs on your Mac,
-then save an image or video. It needs macOS 14 or later. AI replies need Apple
-Intelligence on macOS 26, or the Gemma 4 model on Apple silicon with at least
-8 GB of memory; without either, you can still write both sides.
+[Textmock](https://textmock.com/mac) lets you write both sides of an
+iMessage-style conversation and save it as an image or video. It runs on
+macOS 14 or later.
 
 ```sh
 brew install --cask hraness/tap/textmock

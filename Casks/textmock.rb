@@ -4,7 +4,7 @@ cask "textmock" do
 
   url "https://textmock.com/downloads/d8f18b2d16a02030aaa6709387ea960f72b97807d06beeedcc7dbf312bb44c05/Textmock-#{version}.zip"
   name "Textmock"
-  desc "Private AI chats and iMessage-style conversation mockups"
+  desc "Create iMessage-style conversation mockups"
   homepage "https://textmock.com/mac"
 
   livecheck do
