@@ -1,8 +1,8 @@
 cask "textmock" do
-  version "1.0.20"
-  sha256 "d8f18b2d16a02030aaa6709387ea960f72b97807d06beeedcc7dbf312bb44c05"
+  version "1.0.22"
+  sha256 "92961803f5eb80fd7a9f0178c98414fa3df85c2513271175a7ffe920d7a9330f"
 
-  url "https://textmock.com/downloads/d8f18b2d16a02030aaa6709387ea960f72b97807d06beeedcc7dbf312bb44c05/Textmock-#{version}.zip"
+  url "https://textmock.com/downloads/92961803f5eb80fd7a9f0178c98414fa3df85c2513271175a7ffe920d7a9330f/Textmock-#{version}.zip"
   name "Textmock"
   desc "Create iMessage-style conversation mockups"
   homepage "https://textmock.com/mac"
