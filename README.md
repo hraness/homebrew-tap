@@ -1,8 +1,9 @@
 # Hraness Homebrew tap
 
-This tap installs four Mac apps ([OH](#oh), [Yaptake](#yaptake),
-[Sponge for Mac](#sponge-for-mac) and [Textmock for Mac](#textmock-for-mac)) the standalone [OH Router](#oh-router) command-line tool and the
-[presence](#presence) command-line tool.
+This tap installs three Mac apps ([OH](#oh), [Yaptake](#yaptake) and
+[Textmock for Mac](#textmock-for-mac)), the standalone
+[OH Router](#oh-router) command-line tool and the [presence](#presence)
+command-line tool.
 You need [Homebrew](https://brew.sh).
 
 If an app is already in your Applications folder from its website,
@@ -115,32 +116,6 @@ The cask follows Yaptake's active signed release and checks the archive's
 SHA-256. Its version includes both the app version and build number. The
 [maintenance guide](docs/yaptake-distribution.md) explains automatic updates and
 the mirror workflow for preserving existing download addresses.
-
-## Sponge for Mac
-
-[Sponge](https://sponge.computer) is a reading library. The Mac app reads your
-library in a window and saves links from the Share menu, the menu bar or a
-keyboard shortcut. It needs macOS 15 or later and a Sponge account; capture
-runs on a computer with the [Sponge CLI](https://sponge.computer/download).
-
-```sh
-brew install --cask hraness/tap/sponge-app
-open -a Sponge
-```
-
-The app updates itself. If you installed the earlier `hraness/tap/sponge` cask,
-run `brew update` and `brew migrate --cask hraness/tap/sponge-app` to move its
-Homebrew record to the new name. `brew uninstall --cask hraness/tap/sponge-app`
-removes the app and leaves your library and settings in place.
-
-The standalone Sponge CLI has a separate [release archive policy](docs/sponge-cli-distribution.md).
-
-The **Update Sponge** workflow checks the public Mac release every four hours.
-When the version and build both advance, it verifies the Sparkle signature,
-archive checksum and app identity, then opens a cask update for the protected
-Homebrew checks. Maintainers can also run the workflow from the Actions tab.
-To verify the currently pinned archive locally, use
-`python3 tools/sponge-cask.py --check --archive` with OpenSSL 3 or later.
 
 ## Textmock for Mac
 
