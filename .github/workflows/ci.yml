@@ -28,6 +28,7 @@ jobs:
       formula: ${{ steps.filter.outputs.formula }}
       cask: ${{ steps.filter.outputs.cask }}
       audit: ${{ steps.audit.outputs.casks }}
+      formula_audit: ${{ steps.audit.outputs.formulae }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -49,18 +50,18 @@ jobs:
           fi
           changed="$(git diff --name-only "$BASE" HEAD)"
           echo "$changed"
-          if echo "$changed" | grep -qE '^(Formula/|tools/|\.github/workflows/)'; then
+          if grep -qE '^(Formula/|tools/|\.github/workflows/)' <<< "$changed"; then
             echo "formula=true" >> "$GITHUB_OUTPUT"
           else
             echo "formula=false" >> "$GITHUB_OUTPUT"
           fi
-          if echo "$changed" | grep -qE '^(Casks/|catalog/|tools/yaptake-|tools/oh-cask|tools/check-yaptake|tools/check-app-cask|test/|\.github/workflows/)'; then
+          if grep -qE '^(Casks/|catalog/|tools/yaptake-|tools/oh-cask|tools/check-yaptake|tools/check-app-cask|test/|\.github/workflows/)' <<< "$changed"; then
             echo "cask=true" >> "$GITHUB_OUTPUT"
           else
             echo "cask=false" >> "$GITHUB_OUTPUT"
           fi
       - id: audit
-        name: Choose the casks for the online audit
+        name: Choose the casks and formulae for online checks
         # A new app release makes an unchanged cask's version or minimum macOS
         # stale. Audit online only the casks this change updates, so one app's
         # release cannot block another app's update. Manual runs audit every cask.
@@ -78,6 +79,16 @@ jobs:
             jq -Rnc '[inputs]' > "$RUNNER_TEMP/audit.json"
           cat "$RUNNER_TEMP/audit.json"
           echo "casks=$(cat "$RUNNER_TEMP/audit.json")" >> "$GITHUB_OUTPUT"
+          if { [ "$EVENT" = pull_request ] || [ "$EVENT" = push ]; } &&
+            [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            git diff --name-only "$BASE" HEAD -- Formula catalog
+          else
+            git ls-files Formula
+          fi | sed -nE 's#^(Formula|catalog)/([a-z0-9-]+)\.(rb|json)$#\2#p' | sort -u |
+            while IFS= read -r name; do if [ -f "Formula/$name.rb" ]; then printf '%s\n' "$name"; fi; done |
+            jq -Rnc '[inputs]' > "$RUNNER_TEMP/formula-audit.json"
+          cat "$RUNNER_TEMP/formula-audit.json"
+          echo "formulae=$(cat "$RUNNER_TEMP/formula-audit.json")" >> "$GITHUB_OUTPUT"
 
   lint:
     needs: changes
@@ -170,18 +181,21 @@ jobs:
           brew audit --strict --formula hraness/tap/oh-router
           brew audit --strict --formula hraness/tap/presence
       - name: Install, test and uninstall oh-router formula
+        if: contains(fromJSON(needs.changes.outputs.formula_audit), 'oh-router')
         run: |
           brew install hraness/tap/oh-router
           brew test hraness/tap/oh-router
-          oh-router --version | grep -Fq "oh-router "
+          version_out="$(oh-router --version)"
+          grep -Fq "oh-router " <<< "$version_out"
           brew uninstall hraness/tap/oh-router
           test ! -d "$(brew --cellar)/oh-router"
       - name: Install, test and uninstall presence formula
-        if: runner.os == 'macOS'
+        if: runner.os == 'macOS' && contains(fromJSON(needs.changes.outputs.formula_audit), 'presence')
         run: |
           brew install hraness/tap/presence
           brew test hraness/tap/presence
-          presence --version | grep -Fq "presence "
+          version_out="$(presence --version)"
+          grep -Fq "presence " <<< "$version_out"
           brew uninstall hraness/tap/presence
           test ! -d "$(brew --cellar)/presence"
       - name: Confirm retired formula metadata
@@ -283,6 +297,7 @@ jobs:
         if: contains(fromJSON(needs.changes.outputs.audit), matrix.cask)
         run: brew audit --strict --online --cask "$CASK"
       - name: Install, adopt an existing copy and uninstall with data kept
+        if: contains(fromJSON(needs.changes.outputs.audit), matrix.cask)
         env:
           TOKEN: ${{ matrix.cask }}
           APP: ${{ matrix.app }}
